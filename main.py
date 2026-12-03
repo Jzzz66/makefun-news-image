@@ -16,7 +16,18 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1024, 1024
-OUT = Path(__file__).resolve().parent / "output" / "entry.png"
+
+
+def out_path() -> Path:
+    primary = Path("/output/entry.png")
+    try:
+        primary.parent.mkdir(parents=True, exist_ok=True)
+        return primary
+    except Exception:
+        return Path(__file__).resolve().parent / "output" / "entry.png"
+
+
+OUT = out_path()
 
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 F_BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
