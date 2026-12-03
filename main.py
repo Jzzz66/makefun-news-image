@@ -70,8 +70,23 @@ STORIES = [
 ]
 
 
-def font(path: Path, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(path), size)
+def font(path: Path, size: int):
+    candidates = [
+        path,
+        Path("/usr/share/fonts/truetype/dejavu") / path.name,
+        Path("/usr/share/fonts") / path.name,
+        Path("/usr/share/fonts/TTF") / path.name,
+        Path("/Library/Fonts") / path.name,
+    ]
+    for cand in candidates:
+        try:
+            return ImageFont.truetype(str(cand), size)
+        except Exception:
+            continue
+    try:
+        return ImageFont.truetype(path.name, size)
+    except Exception:
+        return ImageFont.load_default()
 
 
 def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_w: int):
